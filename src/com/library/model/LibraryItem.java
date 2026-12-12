@@ -1,5 +1,7 @@
 package com.library.model;
 
+import java.time.LocalDate;
+
 public abstract class LibraryItem {
     private int id;
     private String title;
@@ -25,14 +27,27 @@ public abstract class LibraryItem {
     }
 
     public void setId(int id) {
-        this.id = id;
+        if (id <= 0){
+            System.out.println("ID cannot be a negative number.");
+        }   else {
+            this.id = id;
+        }
     }
 
     public void setTitle(String title) {
-        this.title = title;
+        if (title == null){
+            System.out.println("Title cannot be empty.");
+        }   else {
+            this.title = title;
+        }
     }
 
     public void setYear(int year) {
-        this.year = year;
+        int currentYear = LocalDate.now().getYear();
+        if (year > currentYear) {
+            System.out.println("Year must be in " + currentYear + " or before.");
+        } else {
+            this.year = year;
+        }
     }
 }
