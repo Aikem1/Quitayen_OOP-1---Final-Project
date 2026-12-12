@@ -42,4 +42,28 @@ public class Magazine extends LibraryItem implements Borrowable{
         this.borrowed = false;
         this.name = "";
     }
+
+    @Override
+
+    public boolean isBorrowed(){
+        return borrowed;
+    }
+
+    @Override
+
+    public String getName(){
+        return name;
+    }
+
+    @Override
+
+    public String getDetails(){
+        String info = borrowed ? "Borrowed by " + name : "Available";
+        return "Magazine Details\n"
+                + "ID: " + getId() + "\n"
+                + "Title: " + getTitle() + "\n"
+                + "Issue #: " + number + "\n"
+                + "Year: " + getYear() + "\n"
+                + "Status: " + info;
+    }
 }

@@ -28,7 +28,7 @@ public abstract class LibraryItem {
 
     public void setId(int id) {
         if (id <= 0){
-            System.out.println("ID cannot be a negative number.");
+            throw new IllegalStateException("ID cannot be a negative number.");
         }   else {
             this.id = id;
         }
@@ -36,7 +36,7 @@ public abstract class LibraryItem {
 
     public void setTitle(String title) {
         if (title == null){
-            System.out.println("Title cannot be empty.");
+            throw new IllegalStateException("Title cannot be empty.");
         }   else {
             this.title = title;
         }
@@ -45,9 +45,17 @@ public abstract class LibraryItem {
     public void setYear(int year) {
         int currentYear = LocalDate.now().getYear();
         if (year > currentYear) {
-            System.out.println("Year must be in " + currentYear + " or before.");
+            throw new IllegalStateException("Year must be in " + currentYear + " or before.");
         } else {
             this.year = year;
         }
+    }
+
+    public abstract String getDetails();
+
+    @Override
+
+    public String toString() {
+        return "[" + id + "] " + title + " (" + year + ")";
     }
 }
