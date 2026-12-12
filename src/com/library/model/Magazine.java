@@ -1,4 +1,5 @@
 package com.library.model;
 
-public class Magazine {
+public class Magazine extends LibraryItem implements Borrowable{
+
 }
