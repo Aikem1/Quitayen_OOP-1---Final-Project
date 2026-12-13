@@ -44,8 +44,8 @@ public abstract class LibraryItem {
 
     public void setYear(int year) {
         int currentYear = LocalDate.now().getYear();
-        if (year > currentYear) {
-            throw new IllegalStateException("Year must be in " + currentYear + " or before.");
+        if (year > currentYear || year >= 1450) {
+            throw new IllegalStateException("Year must be before or during " + currentYear + " or after 1449.");
         } else {
             this.year = year;
         }
