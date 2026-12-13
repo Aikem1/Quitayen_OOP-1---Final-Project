@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Library {
-    private final ArrayList<LibraryItem> items = new ArrayList<>();
+    private ArrayList<LibraryItem> items = new ArrayList<>();
     private int newId = 1;
 
     public int getNewId(){
@@ -112,11 +112,71 @@ public class Library {
                         + book.getAuthor() + "," + book.getGenre() + "," + borrowed + "," + borrower + "\n");
             } else if (item instanceof Magazine) {
                 Magazine mag = (Magazine) item;
-                writer.write("MAGAZINE," + mag.getId() + mag.getTitle() + "," + mag.getYear() + ","
+                writer.write("MAGAZINE," + mag.getId() + "," + mag.getTitle() + "," + mag.getYear() + ","
                         + mag.getNumber() + ",-," + borrowed + "," + borrower + "\n");
             }
         }
         writer.close();
     }
 
+    public void loadFromFile(File file) throws IOException {
+        ArrayList<LibraryItem> loadedItems = new ArrayList<>();
+        int highestId = 0;
+
+        Scanner scan = new Scanner(file);
+
+        while (scan.hasNextLine()) {
+            String line = scan.nextLine().trim();
+
+            if (line.isEmpty()){
+                continue;
+            }
+
+            String[] parts = line.split(",");
+
+            if (parts.length < 8) {
+                scan.close();
+                throw new IllegalArgumentException("Invalid data format.");
+            }
+
+            String type = parts[0].trim();
+            int id = Integer.parseInt(parts[1].trim());
+            String title = parts[2].trim();
+            int year = Integer.parseInt(parts[3].trim());
+            boolean borrowed = Boolean.parseBoolean(parts[6].trim());
+            String borrower = parts[7].trim();
+
+            LibraryItem item;
+
+            if (type.equals("BOOK")) {
+                String author = parts[4].trim();
+                String genre = parts[5].trim();
+                item = new Book(id, title, year, author, genre);
+            } else if (type.equals("MAGAZINE")) {
+                int issueNum = Integer.parseInt(parts[4].trim());
+                item = new Magazine(id, title, year, issueNum);
+            } else {
+                scan.close();
+                throw new IllegalArgumentException("Item type not found: " + type);
+            }
+
+            if (borrowed && item instanceof Borrowable) {
+                Borrowable b = (Borrowable) item;
+                if (borrower.isEmpty()) {
+                    b.borrow("Unknown");
+                } else {
+                    b.borrow(borrower);
+                }
+             }
+
+            loadedItems.add(item);
+            if (id > highestId) {
+                highestId = id;
+            }
+        }
+        scan.close();
+
+        items = loadedItems;
+        newId = highestId + 1;
+    }
 }
