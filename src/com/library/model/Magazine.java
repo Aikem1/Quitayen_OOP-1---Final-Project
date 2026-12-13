@@ -58,12 +58,24 @@ public class Magazine extends LibraryItem implements Borrowable{
     @Override
 
     public String getDetails(){
-        String info = borrowed ? "Borrowed by " + name : "Available";
+        String info;
+
+        if (borrowed) {
+            info = "Borrowed by "+ name;
+        } else {
+            info = "Available";
+        }
+
         return "Magazine Details\n"
                 + "ID: " + getId() + "\n"
                 + "Title: " + getTitle() + "\n"
                 + "Issue #: " + number + "\n"
                 + "Year: " + getYear() + "\n"
                 + "Status: " + info;
+    }
+
+    @Override
+    public String toString() {
+        return getTitle() + " - Issue #" + number + " (" + getYear() + ")";
     }
 }
