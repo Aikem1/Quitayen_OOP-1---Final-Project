@@ -42,8 +42,10 @@ Quitayen_OOP 1 - Final Project/
 ```
 ## Screenshot
 ![Application Screenshot](docs/screenshot.png)
+## UML
+![UML Class Diagram](docs/uml.png)
 # Reflection
-The hardest part of the project was making the Swing GUI especially when it came to wiring the Swing GUI cleanly to the underlying model and service classes without letting UI state, sorting indices, or user input errors cause bugs. Converting selected table rows back to model indices, validating text fields and numeric years before creating or updating items, and handling file saving and loading carefully took trial and error. Keeping the code focused strictly on the required features while maintaining clean structure also required discipline.
+The hardest part of the project was making the Swing GUI especially when it came to connecting the Swing interface cleanly to the model and service classes so table selections, user input mistakes, and UI updates don't cause bugs. Converting selected table rows back to model indices, validating text fields and numeric years before creating or updating items, and handling file saving and loading carefully took trial and error. Keeping the code focused strictly on the required features while maintaining clean structure also required discipline.
 
 Through this project, I learned how to separate responsibilities across packages (model, service, and ui) so data logic stays decoupled from Swing components. I also gained practical experience managing collections with ArrayList, handling exceptions and user dialogs with JOptionPane, and organizing incremental progress in Git and GitHub.
 
